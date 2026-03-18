@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign Poster Workshop · SPAN 2156</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FDD023;
+    --purple: #461D7C;
+    --purple-light: #5530A0;   /* darkened from #6B3FA0 for WCAG AA on white */
+    --purple-dark: #2D1250;
+    --cream: #FDF8EE;
+    --ink: #1A1220;
+    --muted: #4A3F58;          /* darkened from #7A6A8A — was failing contrast on light bg */
+    --border: #BBA8D8;         /* slightly darker so border itself is visible */
+    --step-bg: #EDE6FA;        /* slightly deeper so text on it stays readable */
+    --green: #1B5E20;
+    --red: #7A1818;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--purple-dark);
+    min-height: 360px;
+    display: flex; align-items: flex-end;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 90% 10%, rgba(253,208,35,.2) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 80% at -10% 90%, rgba(107,63,160,.45) 0%, transparent 60%);
+  }
+  .hero-stripe { position:absolute; top:0; right:0; width:8px; height:100%; background:var(--gold); }
+  .hero-inner { position:relative; z-index:2; padding:60px 48px 48px; max-width:900px; }
+  .course-tag {
+    display:inline-block; font-family:'DM Mono',monospace;
+    font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); background:rgba(253,208,35,.12);
+    border:1px solid rgba(253,208,35,.3); padding:5px 14px; border-radius:2px; margin-bottom:20px;
+  }
+  .hero h1 {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(48px,7vw,82px); line-height:.93; letter-spacing:.02em;
+    color:white; margin-bottom:14px;
+  }
+  .hero h1 span { color:var(--gold); display:block; }
+  .hero-sub { font-size:16px; color:rgba(255,255,255,.7); font-weight:300; max-width:520px; line-height:1.55; }
+  .hero-sub em { color:rgba(255,255,255,.82); font-style:normal; }
+  .hero-tags { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .hero-tag {
+    display:flex; align-items:center; gap:7px;
+    font-size:12px; color:rgba(255,255,255,.82);
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+    padding:5px 12px; border-radius:20px;
+  }
+  .hero-tag strong { color:rgba(255,255,255,.85); font-weight:500; }
+
+  /* ── LAYOUT ── */
+  .page-wrap { max-width:860px; margin:0 auto; padding:0 24px 80px; }
+
+  /* ── GOAL BANNER ── */
+  .goal-banner {
+    background:var(--purple); color:white;
+    border-radius:0 0 14px 14px; padding:30px 40px; margin-bottom:56px;
+    position:relative; overflow:hidden;
+  }
+  .goal-banner::after {
+    content:'🎯'; position:absolute; right:36px; top:50%;
+    transform:translateY(-50%); font-size:60px; opacity:.12;
+  }
+  .goal-label {
+    font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .goal-banner h2 { font-size:17px; font-weight:700; color:white; margin-bottom:16px; }
+  .goal-list { display:flex; flex-direction:column; gap:9px; }
+  .goal-item { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:rgba(255,255,255,.85); line-height:1.5; }
+  .goal-item .g-check {
+    background:var(--gold); color:var(--purple-dark);
+    font-size:11px; font-weight:700;
+    width:20px; height:20px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:.22em; text-transform:uppercase;
+    color:var(--purple-light); margin-bottom:6px;
+  }
+  .section-sublabel {
+    font-size:13px; color:#2A2A2A; margin-bottom:18px; margin-top:-4px;
+  }
+  h2.section-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:32px; letter-spacing:.04em;
+    color:var(--purple-dark); margin-bottom:8px; line-height:1;
+  }
+  .section { margin-bottom:64px; }
+
+  /* ── CALLOUTS ── */
+  .rule-callout {
+    background:var(--purple-dark); color:rgba(255,255,255,.88);
+    border-radius:8px; padding:15px 22px; font-size:14px; font-style:italic;
+    border-left:4px solid var(--gold); margin-top:18px;
+  }
+  .info-callout {
+    background:#FFFBEA; border:1px solid #E8D88A;
+    border-left:4px solid var(--gold);
+    border-radius:8px; padding:14px 20px; font-size:13px;
+    color:#2A1F00; margin-top:16px; line-height:1.6;
+  }
+  .info-callout a { color:var(--purple); font-weight:500; }
+  .info-callout strong { color:#1A1500; }
+
+  /* ── BILINGUE BADGE ── */
+  .bilingual { display:flex; flex-direction:column; gap:2px; }
+  .bilingual .en { font-size:14px; color:var(--ink); font-weight:500; }
+  .bilingual .es { font-size:12px; color:rgba(255,255,255,.88); font-style:italic; }
+
+  /* ── WHAT MAKES A POSTER WORK ── */
+  .poster-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+    gap:14px; margin-bottom:20px;
+  }
+  .poster-card {
+    background:white; border:1px solid var(--border);
+    border-radius:10px; padding:18px 16px;
+    position:relative; overflow:hidden;
+  }
+  .poster-card::before {
+    content:''; position:absolute; top:0; left:0; right:0;
+    height:3px; background:var(--gold);
+  }
+  .poster-card .icon { font-size:26px; margin-bottom:10px; display:block; }
+  .poster-card h3 { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--purple); margin-bottom:4px; }
+  .poster-card .en-text { font-size:13px; color:var(--ink); line-height:1.45; }
+  .poster-card .es-text { font-size:13px; color:#2A2A2A; font-style:italic; margin-top:4px; line-height:1.4; }
+
+  /* ── DESIGN PRINCIPLES ── */
+  .dp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px; }
+  @media(max-width:580px){ .dp-grid{ grid-template-columns:1fr; } }
+  .dp-card { background:white; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .dp-head {
+    background:var(--purple); padding:13px 18px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .dp-num { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--gold); flex-shrink:0; }
+  .dp-head-text h3 { font-size:15px; font-weight:700; color:white; line-height:1.1; }
+  .dp-head-text span { font-size:11px; color:rgba(255,255,255,.82); font-style:italic; }
+  .dp-body { padding:14px 18px; }
+  .dp-body p { font-size:13px; color:#2A2A2A; line-height:1.55; margin-bottom:10px; }
+  .dp-do-dont { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .dp-do, .dp-dont { border-radius:6px; padding:8px 10px; font-size:12px; line-height:1.5; }
+  .dp-do { background:#EDF7EE; border:1px solid #B8DFB9; color:#2D5A2E; }
+  .dp-dont { background:#FEF0F0; border:1px solid #F5C6C6; color:#7A2020; }
+  .dp-do strong, .dp-dont strong { display:block; font-size:9px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:3px; }
+
+  /* ── EFFECTIVE / INEFFECTIVE ── */
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:560px){ .compare-grid{ grid-template-columns:1fr; } }
+  .compare-card { border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+  .compare-head { padding:12px 18px; display:flex; align-items:center; gap:10px; }
+  .compare-card.good .compare-head { background:var(--green); }
+  .compare-card.bad  .compare-head { background:var(--red); }
+  .compare-head h3 { font-size:14px; font-weight:700; color:white; }
+  .compare-body { background:white; padding:14px 18px; }
+  .compare-item { display:flex; gap:8px; font-size:13px; color:#2A2A2A; margin-bottom:7px; line-height:1.5; align-items:flex-start; }
+  .compare-item:last-child { margin-bottom:0; }
+  .compare-card.good .compare-item::before { content:'✓'; color:#388E3C; font-weight:700; flex-shrink:0; }
+  .compare-card.bad  .compare-item::before { content:'✗'; color:#C62828; font-weight:700; flex-shrink:0; }
+
+  /* ── STEPS ── */
+  .steps-container { display:flex; flex-direction:column; gap:6px; }
+  .step-card { display:flex; gap:0; align-items:stretch; }
+  .step-num {
+    background:var(--gold); color:var(--purple-dark);
+    font-family:'Bebas Neue',sans-serif; font-size:26px;
+    min-width:56px; text-align:center;
+    display:flex; align-items:flex-start; justify-content:center;
+    padding-top:14px; border-radius:10px 0 0 10px; flex-shrink:0;
+  }
+  .step-body {
+    background:white; border:1px solid var(--border);
+    border-left:none; border-radius:0 10px 10px 0;
+    padding:14px 20px; flex:1;
+  }
+  .step-body h3 { font-size:14px; font-weight:700; color:var(--purple-dark); margin-bottom:2px; }
+  .step-body .step-es { font-size:12px; color:var(--purple-light); font-style:italic; margin-bottom:7px; }
+  .step-body p { font-size:13px; color:#2A2A2A; line-height:1.55; }
+  .step-note {
+    display:inline-block; margin-top:8px;
+    background:var(--step-bg); border:1px solid var(--border);
+    border-radius:4px; padding:5px 10px;
+    font-size:12px; color:#2D1250; line-height:1.4;
+  }
+
+  /* ── EXAMPLES ── */
+  .examples-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media(max-width:560px){ .examples-grid{ grid-template-columns:1fr; } }
+  .ex-card { background:white; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .ex-head {
+    background:var(--purple-dark); color:white;
+    padding:12px 16px; display:flex; align-items:center; gap:10px;
+  }
+  .ex-num {
+    background:var(--gold); color:var(--purple-dark);
+    font-family:'Bebas Neue',sans-serif; font-size:15px;
+    width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .ex-head h3 { font-size:14px; font-weight:600; }
+  .ex-body { padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+  .ex-field .f-label {
+    font-family:'DM Mono',monospace; font-size:9px;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--purple-light); display:block; margin-bottom:3px;
+  }
+  .ex-field .f-val { font-size:13px; color:var(--ink); font-weight:500; line-height:1.4; }
+  .slogan-pill {
+    display:inline-block; background:var(--gold);
+    color:var(--purple-dark); font-family:'Bebas Neue',sans-serif;
+    font-size:15px; letter-spacing:.06em;
+    padding:4px 12px; border-radius:4px;
+  }
+  .topic-ideas {
+    background:white; border:1px solid var(--border);
+    border-radius:10px; padding:18px 20px;
+  }
+  .topic-ideas h3 {
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--purple-light); margin-bottom:12px;
+  }
+  .topic-pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .topic-pill {
+    background:var(--step-bg); border:1px solid var(--border);
+    color:var(--purple-dark); font-size:12px; font-weight:500;
+    padding:5px 12px; border-radius:20px;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { background:white; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .checklist-header {
+    background:var(--purple); color:white; padding:16px 24px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .checklist-header h3 { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:.05em; }
+  .checklist-header small { font-size:11px; color:rgba(255,255,255,.82); font-family:'DM Mono',monospace; }
+  .cl-item {
+    display:flex; align-items:flex-start; gap:14px;
+    padding:14px 24px; border-bottom:1px solid var(--border);
+    cursor:pointer; transition:background .15s; user-select:none;
+  }
+  .cl-item:last-child { border-bottom:none; }
+  .cl-item:hover { background:var(--step-bg); }
+  .cl-box {
+    width:22px; height:22px; border:2px solid var(--border);
+    border-radius:5px; flex-shrink:0; margin-top:1px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .15s;
+  }
+  .cl-item.checked .cl-box { background:var(--purple); border-color:var(--purple); }
+  .cl-item.checked .cl-box::after { content:'✓'; color:white; font-size:13px; font-weight:700; }
+  .cl-item.checked .cl-text { opacity:.45; }
+  .cl-item.checked .cl-text .en { text-decoration:line-through; }
+  .cl-text .en { font-size:14px; color:var(--ink); font-weight:500; line-height:1.4; }
+  .cl-text .es { font-size:12px; color:#2A2A2A; font-style:italic; margin-top:2px; }
+  .cl-progress {
+    background:var(--step-bg); border-top:1px solid var(--border);
+    padding:12px 24px; display:flex; align-items:center; gap:12px;
+  }
+  .cl-progress-bar-wrap {
+    flex:1; height:6px; background:var(--border); border-radius:3px; overflow:hidden;
+  }
+  .cl-progress-bar { height:100%; background:var(--purple); border-radius:3px; transition:width .3s; width:0%; }
+  .cl-progress-label { font-size:12px; color:#2A2A2A; font-family:'DM Mono',monospace; white-space:nowrap; }
+
+  /* ── RESOURCES ── */
+  .res-list { display:flex; flex-direction:column; gap:8px; }
+  .res-item {
+    background:white; border:1px solid var(--border); border-radius:9px;
+    padding:13px 16px; display:flex; align-items:flex-start; gap:12px;
+    text-decoration:none; transition:background .15s; color:var(--ink);
+  }
+  .res-item:hover { background:var(--step-bg); }
+  .res-icon { font-size:22px; flex-shrink:0; margin-top:1px; }
+  .res-title { font-weight:600; color:var(--purple); display:block; margin-bottom:2px; font-size:14px; }
+  .res-desc { color:#2A2A2A; font-size:12px; line-height:1.45; }
+  .res-tag {
+    margin-left:auto; flex-shrink:0;
+    font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em;
+    text-transform:uppercase; background:var(--step-bg); border:1px solid var(--border);
+    color:var(--purple-light); padding:3px 8px; border-radius:4px; align-self:center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--purple-dark); color:rgba(255,255,255,.82);
+    padding:26px 48px; font-size:12px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px;
+  }
+  footer span { color:var(--gold); font-weight:500; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:640px){
+    .hero-inner { padding:40px 20px 36px; }
+    .goal-banner { padding:24px 22px; }
+    .page-wrap { padding:0 16px 60px; }
+    footer { padding:22px; flex-direction:column; text-align:center; }
+  }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .hero-inner > * { animation:fadeUp .55s both; }
+  .hero-inner > *:nth-child(1) { animation-delay:.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay:.15s; }
+  .hero-inner > *:nth-child(3) { animation-delay:.25s; }
+  .hero-inner > *:nth-child(4) { animation-delay:.35s; }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-inner">
+    <div class="course-tag">SPAN 2156 · Workshop</div>
+    <h1>Campaign Poster<span>My Future Communities</span></h1>
+    <p class="hero-sub">
+      How to design a visual campaign in Canva or Google Slides.<br>
+      <em>Cómo diseñar una campaña visual en Canva o Google Slides.</em>
+    </p>
+    <div class="hero-tags">
+      <div class="hero-tag">Phase 2 of <strong>Mis comunidades vitales</strong></div>
+      <div class="hero-tag">Platform: <strong>Canva</strong> or <strong>Google Slides</strong></div>
+      <div class="hero-tag">Poster can be in <strong>English</strong></div>
+      <div class="hero-tag">Presentation will be in <strong>Spanish</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- ── GOAL BANNER ── -->
+<div style="max-width:860px;margin:0 auto;padding:0 24px;">
+  <div class="goal-banner">
+    <div class="goal-label">By the end of class · Al terminar la clase</div>
+    <h2>Your draft poster should include all of these:</h2>
+    <div class="goal-list">
+      <div class="goal-item"><div class="g-check">1</div><div class="bilingual"><span class="en">A chosen template</span><span class="es">Una plantilla elegida</span></div></div>
+      <div class="goal-item"><div class="g-check">2</div><div class="bilingual"><span class="en">A title or slogan</span><span class="es">Un título o slogan provisional</span></div></div>
+      <div class="goal-item"><div class="g-check">3</div><div class="bilingual"><span class="en">One dominant image</span><span class="es">Una imagen dominante</span></div></div>
+      <div class="goal-item"><div class="g-check">4</div><div class="bilingual"><span class="en">A short block of real information about your community or program</span><span class="es">Un bloque breve de información real sobre tu comunidad o programa</span></div></div>
+      <div class="goal-item"><div class="g-check">5</div><div class="bilingual"><span class="en">A QR code, URL, or placeholder link</span><span class="es">Un QR code, URL o espacio para el link</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- ── WHAT MAKES A POSTER WORK ── -->
+  <section class="section">
+    <div class="section-label">Before you start · Antes de empezar</div>
+    <h2 class="section-title">What Makes a Poster Work</h2>
+    <p class="section-sublabel">This is not a research paper on a page. It is a public-facing visual message. <em>Este no es un ensayo. Es un mensaje visual para el público.</em></p>
+    <div class="poster-grid">
+      <div class="poster-card">
+        <span class="icon">🖼️</span>
+        <h3>Strong Image</h3>
+        <div class="en-text">One dominant visual that communicates the message almost by itself.</div>
+        <div class="es-text">Una imagen dominante que comunica el mensaje casi sola.</div>
+      </div>
+      <div class="poster-card">
+        <span class="icon">✂️</span>
+        <h3>Minimal Text</h3>
+        <div class="en-text">2–3 lines maximum. Too much text and the poster stops working as a campaign.</div>
+        <div class="es-text">2–3 líneas máximo. Si hay demasiado texto, el póster deja de funcionar como campaña.</div>
+      </div>
+      <div class="poster-card">
+        <span class="icon">💬</span>
+        <h3>Short Slogan</h3>
+        <div class="en-text">Brief and memorable. It should stick after just one read.</div>
+        <div class="es-text">Breve y memorable. Debe recordarse después de leerlo una sola vez.</div>
+      </div>
+      <div class="poster-card">
+        <span class="icon">📌</span>
+        <h3>Real Info</h3>
+        <div class="en-text">Actual program names, real websites, verified data — not invented.</div>
+        <div class="es-text">Nombres reales, sitios web oficiales, datos verificados — no inventados.</div>
+      </div>
+      <div class="poster-card">
+        <span class="icon">🔗</span>
+        <h3>Easy Access</h3>
+        <div class="en-text">A link, QR code, or URL so anyone can learn more right away.</div>
+        <div class="es-text">Un link, QR code o URL para que el público pueda acceder de inmediato.</div>
+      </div>
+    </div>
+    <div class="rule-callout">
+      Image first, text after. A good designer also knows what to remove.<br>
+      <span style="color:rgba(255,255,255,.88);font-size:13px;">Imagen primero, texto después. Un buen diseñador también sabe qué quitar.</span>
+    </div>
+  </section>
+
+  <!-- ── 4 DESIGN PRINCIPLES ── -->
+  <section class="section">
+    <div class="section-label">Design Principles · Principios de diseño</div>
+    <h2 class="section-title">4 Principles of Effective Poster Design</h2>
+    <p class="section-sublabel">Based on <a href="https://poster.trubox.ca/" target="_blank" style="color:var(--purple-light);font-style:normal;">poster.trubox.ca</a> and Robin Williams' <em>The Non-Designer's Design Book</em></p>
+
+    <div class="dp-grid">
+      <div class="dp-card">
+        <div class="dp-head">
+          <span class="dp-num">01</span>
+          <div class="dp-head-text"><h3>Contrast</h3><span>Contraste</span></div>
+        </div>
+        <div class="dp-body">
+          <p>Text must stand out clearly against its background. Low contrast excludes viewers with low vision — and just looks bad.</p>
+          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">El texto debe destacarse del fondo. Poco contraste excluye a lectores con visión reducida.</p>
+          <div class="dp-do-dont">
+            <div class="dp-do"><strong>Do ✓</strong>Dark text on light background, or light text on dark background</div>
+            <div class="dp-dont"><strong>Avoid ✗</strong>Light gray on white, yellow on white</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dp-card">
+        <div class="dp-head">
+          <span class="dp-num">02</span>
+          <div class="dp-head-text"><h3>Repetition</h3><span>Repetición</span></div>
+        </div>
+        <div class="dp-body">
+          <p>Repeat visual elements — colors, fonts, spacing — throughout the poster to create consistency and a professional look.</p>
+          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Repite colores, fuentes y espaciado para crear un diseño coherente y profesional.</p>
+          <div class="dp-do-dont">
+            <div class="dp-do"><strong>Do ✓</strong>Use 1–2 fonts consistently throughout</div>
+            <div class="dp-dont"><strong>Avoid ✗</strong>Different font for every section, random colors</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dp-card">
+        <div class="dp-head">
+          <span class="dp-num">03</span>
+          <div class="dp-head-text"><h3>Alignment</h3><span>Alineación</span></div>
+        </div>
+        <div class="dp-body">
+          <p>Every element should connect visually to something else on the page. Random placement looks unfinished.</p>
+          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Cada elemento debe conectarse visualmente con otro. La colocación aleatoria parece incompleta.</p>
+          <div class="dp-do-dont">
+            <div class="dp-do"><strong>Do ✓</strong>Align text and images to a grid or axis</div>
+            <div class="dp-dont"><strong>Avoid ✗</strong>Floating text boxes with no visual anchor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dp-card">
+        <div class="dp-head">
+          <span class="dp-num">04</span>
+          <div class="dp-head-text"><h3>Proximity</h3><span>Proximidad</span></div>
+        </div>
+        <div class="dp-body">
+          <p>Related items should be grouped close together. This creates a clear hierarchy and helps the viewer's eye move naturally.</p>
+          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Los elementos relacionados deben estar juntos. Esto crea jerarquía visual clara.</p>
+          <div class="dp-do-dont">
+            <div class="dp-do"><strong>Do ✓</strong>Keep headline + subheadline close together</div>
+            <div class="dp-dont"><strong>Avoid ✗</strong>Equal spacing between all elements</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EFFECTIVE / INEFFECTIVE -->
+    <div style="margin-top:24px;">
+      <div class="compare-grid">
+        <div class="compare-card good">
+          <div class="compare-head"><h3>✓ Effective Poster · Póster efectivo</h3></div>
+          <div class="compare-body">
+            <div class="compare-item">Consistent, complementary colors throughout</div>
+            <div class="compare-item">Sufficient contrast — text is easy to read</div>
+            <div class="compare-item">Consistent spacing and styling across sections</div>
+            <div class="compare-item">Strong hierarchy that guides the viewer's eye</div>
+            <div class="compare-item">One dominant image carrying the message</div>
+            <div class="compare-item">Slogan is visible within 5 seconds</div>
+          </div>
+        </div>
+        <div class="compare-card bad">
+          <div class="compare-head"><h3>✗ Ineffective Poster · Póster inefectivo</h3></div>
+          <div class="compare-body">
+            <div class="compare-item">Inconsistent, clashing colors across the poster</div>
+            <div class="compare-item">Low contrast — text is hard to read</div>
+            <div class="compare-item">Inconsistent spacing and mismatched fonts</div>
+            <div class="compare-item">Weak hierarchy — viewer doesn't know where to look</div>
+            <div class="compare-item">Too much text competing with the image</div>
+            <div class="compare-item">Looks like a report, not a campaign</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 8 STEPS IN CANVA ── -->
+  <section class="section">
+    <div class="section-label">Step by Step · Paso a paso</div>
+    <h2 class="section-title">8 Steps to Build Your Poster in Canva</h2>
+    <p class="section-sublabel">Follow these steps during the live demo and then on your own. <em>Sigue estos pasos durante la demostración y luego por tu cuenta.</em></p>
+
+    <div class="steps-container">
+
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Open Canva → Choose Poster Format</h3>
+          <div class="step-es">Abre Canva → Elige el formato de póster</div>
+          <p>Search for: <strong>Poster, Education Poster, Campaign Poster,</strong> or <strong>Simple Poster.</strong> Select a standard poster size.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Choose a Simple Template</h3>
+          <div class="step-es">Elige una plantilla simple</div>
+          <p>Look for a template with: one large image area, a visible title, minimal text boxes, and a clean layout. Avoid overcrowded templates.</p>
+          <span class="step-note">Avoid templates that already have 10 things on them. · Evita plantillas con demasiados elementos.</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Replace the Default Image</h3>
+          <div class="step-es">Reemplaza la imagen predeterminada</div>
+          <p>Upload your own image, search within Canva's media library, drag it into the frame, and crop as needed.</p>
+          <span class="step-note">Your image should communicate the message almost by itself. · Tu imagen debe comunicar el mensaje casi sola.</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Turn the Title into a Slogan</h3>
+          <div class="step-es">Convierte el título en un slogan</div>
+          <p>Replace the default title text with a short, memorable slogan. Change font, size, and position as needed. Examples: <em>Your future speaks Spanish · Build community through language · Care begins with communication</em></p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Reduce the Text</h3>
+          <div class="step-es">Reduce el texto</div>
+          <p>Keep only 2–3 lines of supporting information. Delete everything else.</p>
+          <span class="step-note">If there's too much text, the poster stops working as a visual campaign. · Demasiado texto = el póster deja de funcionar como campaña.</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Add Real Information</h3>
+          <div class="step-es">Agrega información real</div>
+          <p>Include the real name of the program or community, an official website or link, location, and one useful data point. <strong>Do not invent information.</strong></p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>Add a QR Code or URL</h3>
+          <div class="step-es">Agrega un código QR o URL</div>
+          <p>Use Canva's built-in QR code app, paste a visible URL, or leave a clearly labeled placeholder space for the QR code.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <h3>Clean Up the Layout</h3>
+          <div class="step-es">Limpia el diseño</div>
+          <p>Move and align elements, delete anything unnecessary, and maintain breathing room between sections. Apply the 4 principles: contrast, repetition, alignment, proximity.</p>
+          <span class="step-note">A good designer also knows what to remove. · Un buen diseñador también sabe qué quitar.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-callout" style="margin-top:20px;">
+      <strong>Using Google Slides instead?</strong> Go to <em>File → Page setup → Custom</em>, set your poster size, then insert an image, add a text box for your slogan, and export as PDF when done. The goal is not the platform — the goal is a strong visual campaign.<br>
+      <span style="color:#2A2A2A;font-style:italic;">¿Usando Google Slides? Ve a Archivo → Configurar página → Personalizado, establece el tamaño del póster, inserta tu imagen y exporta como PDF.</span>
+    </div>
+  </section>
+
+  <!-- ── EXAMPLES ── -->
+  <section class="section">
+    <div class="section-label">Inspiration · Inspiración</div>
+    <h2 class="section-title">Example Posters for Reference</h2>
+    <p class="section-sublabel">Use these as models for structure and tone — not to copy. <em>Úsalos como modelos de estructura y tono, no para copiar.</em></p>
+
+    <div class="examples-grid">
+      <div class="ex-card">
+        <div class="ex-head"><div class="ex-num">1</div><h3>NALCAP — Teaching in Spain</h3></div>
+        <div class="ex-body">
+          <div class="ex-field">
+            <span class="f-label">Slogan</span>
+            <div class="slogan-pill">Teach, Travel, Connect</div>
+          </div>
+          <div class="ex-field">
+            <span class="f-label">Supporting text (2 lines)</span>
+            <div class="f-val">Work in Spain as a language assistant and gain experience in multilingual education.</div>
+          </div>
+          <div class="ex-field">
+            <span class="f-label">Real program name</span>
+            <div class="f-val">NALCAP – North American Language and Culture Assistants Program</div>
+          </div>
+          <div class="ex-field">
+            <span class="f-label">Access point</span>
+            <div class="f-val">QR code → official NALCAP application portal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-card">
+        <div class="ex-head"><div class="ex-num">2</div><h3>Bilingual Healthcare — Houston</h3></div>
+        <div class="ex-body">
+          <div class="ex-field">
+            <span class="f-label">Slogan</span>
+            <div class="slogan-pill">Care Begins with Communication</div>
+          </div>
+          <div class="ex-field">
+            <span class="f-label">Supporting text (2 lines)</span>
+            <div class="f-val">Spanish helps future professionals build trust, improve access, and serve diverse communities.</div>
+          </div>
+          <div class="ex-field">
+            <span class="f-label">Real program name</span>
+            <div class="f-val">Bilingual Healthcare / Interpreter programs in Houston hospitals</div>
+          </div>
+          <div class="ex-field">
+            <span class="f-label">Access point</span>
+            <div class="f-val">QR code → hospital careers / bilingual professional pathways</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-ideas">
+      <h3>More topic ideas for your poster · Más ideas de temas</h3>
+      <div class="topic-pills">
+        <span class="topic-pill">Fulbright ETA</span>
+        <span class="topic-pill">Dual-language education</span>
+        <span class="topic-pill">Speech therapy in Latino communities</span>
+        <span class="topic-pill">Bilingual social work</span>
+        <span class="topic-pill">STEM education in Spanish</span>
+        <span class="topic-pill">Spanish in public health</span>
+        <span class="topic-pill">Community interpreting</span>
+        <span class="topic-pill">Heritage language programs</span>
+        <span class="topic-pill">Spanish in legal services</span>
+        <span class="topic-pill">Immersion programs abroad</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CHECKLIST ── -->
+  <section class="section">
+    <div class="section-label">Self-check · Autoevaluación</div>
+    <h2 class="section-title">Poster Draft Checklist</h2>
+    <p class="section-sublabel">Check off each item before you submit your draft. <em>Marca cada punto antes de entregar tu borrador.</em></p>
+
+    <div class="checklist">
+      <div class="checklist-header">
+        <h3>Is your poster ready?</h3>
+        <small>Click each item to mark it complete</small>
+      </div>
+
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is the poster visually clear at first glance?</div>
+          <div class="es">¿El póster es visualmente claro a primera vista?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is there one dominant image?</div>
+          <div class="es">¿Hay una imagen dominante?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is the slogan short and memorable?</div>
+          <div class="es">¿El slogan es corto y memorable?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is the text brief — 2 to 3 lines maximum?</div>
+          <div class="es">¿El texto es breve — máximo 2 o 3 líneas?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is the program or community real and verified?</div>
+          <div class="es">¿El programa o comunidad es real y verificado?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is there a link, QR code, or official access point?</div>
+          <div class="es">¿Hay un link, código QR o punto de acceso oficial?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Is there enough contrast between text and background? <em>(Principle 1)</em></div>
+          <div class="es">¿Hay suficiente contraste entre el texto y el fondo? <em>(Principio 1)</em></div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Are fonts and colors consistent throughout? <em>(Principle 2)</em></div>
+          <div class="es">¿Las fuentes y colores son consistentes? <em>(Principio 2)</em></div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Are all elements aligned — no floating boxes? <em>(Principle 3)</em></div>
+          <div class="es">¿Todos los elementos están alineados? <em>(Principio 3)</em></div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Are related items grouped close together? <em>(Principle 4)</em></div>
+          <div class="es">¿Los elementos relacionados están agrupados? <em>(Principio 4)</em></div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Can someone understand the message in 5 seconds?</div>
+          <div class="es">¿Alguien puede entender el mensaje en 5 segundos?</div>
+        </div>
+      </div>
+      <div class="cl-item" onclick="toggleCheck(this)">
+        <div class="cl-box"></div>
+        <div class="cl-text">
+          <div class="en">Does it look professional enough to hang in the department?</div>
+          <div class="es">¿Se ve suficientemente profesional para exhibirse en el departamento?</div>
+        </div>
+      </div>
+
+      <div class="cl-progress">
+        <div class="cl-progress-bar-wrap"><div class="cl-progress-bar" id="progressBar"></div></div>
+        <span class="cl-progress-label" id="progressLabel">0 / 12</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESOURCES ── -->
+  <section class="section">
+    <div class="section-label">Tools &amp; Resources · Herramientas y recursos</div>
+    <h2 class="section-title">Useful Links</h2>
+    <div class="res-list">
+      <a class="res-item" href="https://www.canva.com" target="_blank">
+        <span class="res-icon">🎨</span>
+        <div>
+          <span class="res-title">Canva</span>
+          <span class="res-desc">Free design platform. Start here to build your poster. Search "Campaign Poster" or "Education Poster" in the template browser. · Plataforma de diseño gratuita. Busca "Campaign Poster" o "Education Poster" en las plantillas.</span>
+        </div>
+        <span class="res-tag">Design tool</span>
+      </a>
+      <a class="res-item" href="https://poster.trubox.ca/" target="_blank">
+        <span class="res-icon">🎓</span>
+        <div>
+          <span class="res-title">TRU Inclusive Poster Design</span>
+          <span class="res-desc">The design guide behind this workshop. Watch the 5-minute video on design principles and the 4-minute video on accessible design. Includes free downloadable PowerPoint templates. · La guía de diseño de este taller. Incluye videos cortos y plantillas gratuitas en PowerPoint.</span>
+        </div>
+        <span class="res-tag">Reference</span>
+      </a>
+      <a class="res-item" href="https://poster.trubox.ca/wp-content/uploads/sites/2450/2024/09/Poster-Design-Ideas-Vertical-2-columns.pptx" target="_blank">
+        <span class="res-icon">📁</span>
+        <div>
+          <span class="res-title">Download: Portrait Template (2 columns) · Plantilla vertical</span>
+          <span class="res-desc">Free PowerPoint template, fully editable. Good alternative if you prefer a pre-structured layout over starting from scratch in Canva. · Plantilla gratuita en PowerPoint, completamente editable.</span>
+        </div>
+        <span class="res-tag">Template .pptx</span>
+      </a>
+      <a class="res-item" href="https://poster.trubox.ca/wp-content/uploads/sites/2450/2024/09/Poster-Design-Ideas-Horizontal-3-column.pptx" target="_blank">
+        <span class="res-icon">📁</span>
+        <div>
+          <span class="res-title">Download: Landscape Template (3 columns) · Plantilla horizontal</span>
+          <span class="res-desc">Free PowerPoint template, horizontal format with 3 content columns. · Plantilla gratuita en PowerPoint, formato horizontal con 3 columnas.</span>
+        </div>
+        <span class="res-tag">Template .pptx</span>
+      </a>
+      <a class="res-item" href="https://venngage.com/tools/accessible-color-palette-generator" target="_blank">
+        <span class="res-icon">🌈</span>
+        <div>
+          <span class="res-title">Accessible Color Palette Generator</span>
+          <span class="res-desc">Free tool to check whether your color choices have enough contrast to be accessible. Use this when picking your poster's color palette. · Herramienta gratuita para verificar si tu paleta de colores tiene suficiente contraste.</span>
+        </div>
+        <span class="res-tag">Accessibility tool</span>
+      </a>
+      <a class="res-item" href="https://poster.trubox.ca/wp-content/uploads/sites/2450/2024/03/Designing-Inclusive-Posters-Takeaway-Sheet.pdf" target="_blank">
+        <span class="res-icon">📄</span>
+        <div>
+          <span class="res-title">Designing Inclusive Posters — Takeaway Sheet</span>
+          <span class="res-desc">One-page printable summary of all 4 design principles. Keep it open while you work in Canva. · Resumen imprimible de una página con los 4 principios de diseño. Tenlo abierto mientras trabajas.</span>
+        </div>
+        <span class="res-tag">PDF</span>
+      </a>
+    </div>
+  </section>
+
+</div><!-- /page-wrap -->
+
+<footer>
+  <div>SPAN 2156 · <span>Mis comunidades vitales: pasadas, presentes y futuras</span></div>
+  <div>Department of World Languages, Literatures &amp; Cultures · LSU</div>
+</footer>
+
+<script>
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.cl-item');
+    const checked = document.querySelectorAll('.cl-item.checked');
+    const pct = Math.round((checked.length / all.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = checked.length + ' / ' + all.length;
+  }
+</script>
+
+</body>
+</html>
