@@ -62,11 +62,11 @@
   .hero-tags { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
   .hero-tag {
     display:flex; align-items:center; gap:7px;
-    font-size:12px; color:rgba(255,255,255,.82);
-    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+    font-size:12px; color:white;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
     padding:5px 12px; border-radius:20px;
   }
-  .hero-tag strong { color:rgba(255,255,255,.85); font-weight:500; }
+  .hero-tag strong { color:var(--gold); font-weight:600; }
 
   /* ── LAYOUT ── */
   .page-wrap { max-width:860px; margin:0 auto; padding:0 24px 80px; }
@@ -74,7 +74,8 @@
   /* ── GOAL BANNER ── */
   .goal-banner {
     background:var(--purple); color:white;
-    border-radius:0 0 14px 14px; padding:30px 40px; margin-bottom:56px;
+    border-radius:10px;
+    padding:30px 40px; margin-bottom:52px; margin-top:32px;
     position:relative; overflow:hidden;
   }
   .goal-banner::after {
@@ -87,7 +88,7 @@
   }
   .goal-banner h2 { font-size:17px; font-weight:700; color:white; margin-bottom:16px; }
   .goal-list { display:flex; flex-direction:column; gap:9px; }
-  .goal-item { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:rgba(255,255,255,.85); line-height:1.5; }
+  .goal-item { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:white; line-height:1.5; }
   .goal-item .g-check {
     background:var(--gold); color:var(--purple-dark);
     font-size:11px; font-weight:700;
@@ -114,13 +115,13 @@
   /* ── CALLOUTS ── */
   .rule-callout {
     background:var(--purple-dark); color:rgba(255,255,255,.88);
-    border-radius:8px; padding:15px 22px; font-size:14px; font-style:italic;
+    border-radius:10px; padding:15px 22px; font-size:14px; font-style:italic;
     border-left:4px solid var(--gold); margin-top:18px;
   }
   .info-callout {
     background:#FFFBEA; border:1px solid #E8D88A;
     border-left:4px solid var(--gold);
-    border-radius:8px; padding:14px 20px; font-size:13px;
+    border-radius:10px; padding:14px 20px; font-size:13px;
     color:#2A1F00; margin-top:16px; line-height:1.6;
   }
   .info-callout a { color:var(--purple); font-weight:500; }
@@ -128,8 +129,8 @@
 
   /* ── BILINGUE BADGE ── */
   .bilingual { display:flex; flex-direction:column; gap:2px; }
-  .bilingual .en { font-size:14px; color:var(--ink); font-weight:500; }
-  .bilingual .es { font-size:12px; color:rgba(255,255,255,.88); font-style:italic; }
+  .bilingual .en { font-size:14px; color:white; font-weight:600; }
+  .bilingual .es { font-size:14px; color:rgba(255,255,255,.88); font-style:italic; }
 
   /* ── WHAT MAKES A POSTER WORK ── */
   .poster-grid {
@@ -148,7 +149,7 @@
   .poster-card .icon { font-size:26px; margin-bottom:10px; display:block; }
   .poster-card h3 { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--purple); margin-bottom:4px; }
   .poster-card .en-text { font-size:13px; color:var(--ink); line-height:1.45; }
-  .poster-card .es-text { font-size:13px; color:#2A2A2A; font-style:italic; margin-top:4px; line-height:1.4; }
+  .poster-card .es-text { font-size:13px; color:#2A2A2A; font-style:italic; margin-top:4px; line-height:1.45; }
 
   /* ── DESIGN PRINCIPLES ── */
   .dp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px; }
@@ -160,7 +161,7 @@
   }
   .dp-num { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--gold); flex-shrink:0; }
   .dp-head-text h3 { font-size:15px; font-weight:700; color:white; line-height:1.1; }
-  .dp-head-text span { font-size:11px; color:rgba(255,255,255,.82); font-style:italic; }
+  .dp-head-text span { font-size:13px; color:rgba(255,255,255,.88); font-style:italic; }
   .dp-body { padding:14px 18px; }
   .dp-body p { font-size:13px; color:#2A2A2A; line-height:1.55; margin-bottom:10px; }
   .dp-do-dont { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -199,7 +200,7 @@
     padding:14px 20px; flex:1;
   }
   .step-body h3 { font-size:14px; font-weight:700; color:var(--purple-dark); margin-bottom:2px; }
-  .step-body .step-es { font-size:12px; color:var(--purple-light); font-style:italic; margin-bottom:7px; }
+  .step-body .step-es { font-size:13px; color:#2A2A2A; font-style:italic; margin-bottom:7px; }
   .step-body p { font-size:13px; color:#2A2A2A; line-height:1.55; }
   .step-note {
     display:inline-block; margin-top:8px;
@@ -253,7 +254,7 @@
   }
 
   /* ── CHECKLIST ── */
-  .checklist { background:white; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .checklist { background:white; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
   .checklist-header {
     background:var(--purple); color:white; padding:16px 24px;
     display:flex; justify-content:space-between; align-items:center;
@@ -278,7 +279,7 @@
   .cl-item.checked .cl-text { opacity:.45; }
   .cl-item.checked .cl-text .en { text-decoration:line-through; }
   .cl-text .en { font-size:14px; color:var(--ink); font-weight:500; line-height:1.4; }
-  .cl-text .es { font-size:12px; color:#2A2A2A; font-style:italic; margin-top:2px; }
+  .cl-text .es { font-size:14px; color:#2A2A2A; font-style:italic; margin-top:2px; }
   .cl-progress {
     background:var(--step-bg); border-top:1px solid var(--border);
     padding:12px 24px; display:flex; align-items:center; gap:12px;
@@ -292,7 +293,7 @@
   /* ── RESOURCES ── */
   .res-list { display:flex; flex-direction:column; gap:8px; }
   .res-item {
-    background:white; border:1px solid var(--border); border-radius:9px;
+    background:white; border:1px solid var(--border); border-radius:10px;
     padding:13px 16px; display:flex; align-items:flex-start; gap:12px;
     text-decoration:none; transition:background .15s; color:var(--ink);
   }
@@ -357,8 +358,9 @@
   </div>
 </header>
 
-<!-- ── GOAL BANNER ── -->
-<div style="max-width:860px;margin:0 auto;padding:0 24px;">
+<div class="page-wrap">
+
+  <!-- ── GOAL BANNER ── -->
   <div class="goal-banner">
     <div class="goal-label">By the end of class · Al terminar la clase</div>
     <h2>Your draft poster should include all of these:</h2>
@@ -370,9 +372,6 @@
       <div class="goal-item"><div class="g-check">5</div><div class="bilingual"><span class="en">A QR code, URL, or placeholder link</span><span class="es">Un QR code, URL o espacio para el link</span></div></div>
     </div>
   </div>
-</div>
-
-<div class="page-wrap">
 
   <!-- ── WHAT MAKES A POSTER WORK ── -->
   <section class="section">
@@ -413,7 +412,7 @@
     </div>
     <div class="rule-callout">
       Image first, text after. A good designer also knows what to remove.<br>
-      <span style="color:rgba(255,255,255,.88);font-size:13px;">Imagen primero, texto después. Un buen diseñador también sabe qué quitar.</span>
+      <span style="color:rgba(255,255,255,.88);font-size:14px;font-style:italic;">Imagen primero, texto después. Un buen diseñador también sabe qué quitar.</span>
     </div>
   </section>
 
@@ -431,7 +430,7 @@
         </div>
         <div class="dp-body">
           <p>Text must stand out clearly against its background. Low contrast excludes viewers with low vision — and just looks bad.</p>
-          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">El texto debe destacarse del fondo. Poco contraste excluye a lectores con visión reducida.</p>
+          <p style="font-style:italic;font-size:13px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">El texto debe destacarse del fondo. Poco contraste excluye a lectores con visión reducida.</p>
           <div class="dp-do-dont">
             <div class="dp-do"><strong>Do ✓</strong>Dark text on light background, or light text on dark background</div>
             <div class="dp-dont"><strong>Avoid ✗</strong>Light gray on white, yellow on white</div>
@@ -446,7 +445,7 @@
         </div>
         <div class="dp-body">
           <p>Repeat visual elements — colors, fonts, spacing — throughout the poster to create consistency and a professional look.</p>
-          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Repite colores, fuentes y espaciado para crear un diseño coherente y profesional.</p>
+          <p style="font-style:italic;font-size:13px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Repite colores, fuentes y espaciado para crear un diseño coherente y profesional.</p>
           <div class="dp-do-dont">
             <div class="dp-do"><strong>Do ✓</strong>Use 1–2 fonts consistently throughout</div>
             <div class="dp-dont"><strong>Avoid ✗</strong>Different font for every section, random colors</div>
@@ -461,7 +460,7 @@
         </div>
         <div class="dp-body">
           <p>Every element should connect visually to something else on the page. Random placement looks unfinished.</p>
-          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Cada elemento debe conectarse visualmente con otro. La colocación aleatoria parece incompleta.</p>
+          <p style="font-style:italic;font-size:13px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Cada elemento debe conectarse visualmente con otro. La colocación aleatoria parece incompleta.</p>
           <div class="dp-do-dont">
             <div class="dp-do"><strong>Do ✓</strong>Align text and images to a grid or axis</div>
             <div class="dp-dont"><strong>Avoid ✗</strong>Floating text boxes with no visual anchor</div>
@@ -476,7 +475,7 @@
         </div>
         <div class="dp-body">
           <p>Related items should be grouped close together. This creates a clear hierarchy and helps the viewer's eye move naturally.</p>
-          <p style="font-style:italic;font-size:12px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Los elementos relacionados deben estar juntos. Esto crea jerarquía visual clara.</p>
+          <p style="font-style:italic;font-size:13px;color:#2A2A2A;margin-top:-4px;margin-bottom:10px;">Los elementos relacionados deben estar juntos. Esto crea jerarquía visual clara.</p>
           <div class="dp-do-dont">
             <div class="dp-do"><strong>Do ✓</strong>Keep headline + subheadline close together</div>
             <div class="dp-dont"><strong>Avoid ✗</strong>Equal spacing between all elements</div>
@@ -510,6 +509,63 @@
             <div class="compare-item">Looks like a report, not a campaign</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTRAST DEMO -->
+  <section class="section">
+    <div class="section-label">Try it yourself · Pruébalo tú mismo</div>
+    <h2 class="section-title">See Contrast in Action</h2>
+    <p class="section-sublabel">Move the slider to see how background darkness affects text readability — Principle #1 in practice. <em>Mueve el control para ver cómo el fondo afecta la legibilidad. Principio #1 en acción.</em></p>
+
+    <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+      <div id="previewBox" style="padding:40px 36px;transition:background .15s;background:#ffffff;position:relative;min-height:160px;">
+        <div style="max-width:500px;">
+          <div id="previewSlogan" style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.04em;line-height:1;margin-bottom:10px;color:#1A1220;transition:color .15s;">Your Future Speaks Spanish</div>
+          <div id="previewBody" style="font-size:14px;line-height:1.6;color:#1A1220;transition:color .15s;margin-bottom:14px;">Work in multilingual communities and build professional experience across cultures.<span style="display:block;font-style:italic;margin-top:3px;">Trabaja en comunidades multilingües y desarrolla experiencia profesional intercultural.</span></div>
+          <div style="display:inline-block;padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#1A1220;">NALCAP · nalcap.org</div>
+        </div>
+        <div id="scoreBadge" style="position:absolute;top:16px;right:20px;background:white;border:2px solid #B8DFB9;border-radius:10px;padding:10px 14px;text-align:center;min-width:84px;">
+          <div id="scoreRatio" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#1A1220;line-height:1;">21:1</div>
+          <div id="scoreLabel" style="font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:2px;color:#388E3C;font-weight:700;">AAA ✓</div>
+          <div style="font-size:10px;color:#2A2A2A;margin-top:1px;">contrast ratio</div>
+        </div>
+      </div>
+
+      <div style="background:var(--step-bg);border-top:1px solid var(--border);padding:20px 28px;">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+          <span style="font-size:13px;font-weight:600;color:var(--purple-dark);white-space:nowrap;">Background darkness · <em style="font-weight:400;">Oscuridad del fondo</em></span>
+          <input type="range" id="bgSlider" min="0" max="100" value="0" style="flex:1;min-width:140px;accent-color:var(--purple);cursor:pointer;">
+          <span id="sliderPct" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--purple-dark);min-width:34px;">0%</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+          <span style="font-size:12px;color:var(--purple-dark);font-weight:600;">Text color · <em style="font-weight:400;">Color del texto</em></span>
+          <button onclick="setTextColor('dark')" id="btnDark" style="padding:6px 14px;border-radius:6px;border:2px solid var(--purple);background:var(--purple);color:white;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:600;">Dark text</button>
+          <button onclick="setTextColor('light')" id="btnLight" style="padding:6px 14px;border-radius:6px;border:2px solid var(--border);background:white;color:var(--ink);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:600;">Light text</button>
+        </div>
+        <div id="contrastFeedback" style="padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;background:#EDF7EE;color:#1B5E20;border:1px solid #B8DFB9;transition:all .2s;">
+          ✓ Excellent contrast — easy to read on this background. / Excelente contraste — fácil de leer.
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;">
+      <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#1B5E20;">AAA</div>
+        <div style="font-size:12px;color:#2A2A2A;font-weight:600;">ratio &ge; 7:1</div>
+        <div style="font-size:12px;color:#2A2A2A;font-style:italic;margin-top:2px;">Best · Ideal</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#E65100;">AA</div>
+        <div style="font-size:12px;color:#2A2A2A;font-weight:600;">ratio &ge; 4.5:1</div>
+        <div style="font-size:12px;color:#2A2A2A;font-style:italic;margin-top:2px;">Acceptable · Aceptable</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#C62828;">FAIL</div>
+        <div style="font-size:12px;color:#2A2A2A;font-weight:600;">ratio &lt; 4.5:1</div>
+        <div style="font-size:12px;color:#2A2A2A;font-style:italic;margin-top:2px;">Avoid · Evitar</div>
       </div>
     </div>
   </section>
@@ -855,6 +911,106 @@
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('progressLabel').textContent = checked.length + ' / ' + all.length;
   }
+</script>
+
+
+<script>
+  // Contrast demo
+  var textMode = 'dark';
+
+  function getLuminance(r, g, b) {
+    var a = [r, g, b].map(function(v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+  }
+
+  function getContrastRatio(l1, l2) {
+    var lighter = Math.max(l1, l2);
+    var darker  = Math.min(l1, l2);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  function updateDemo() {
+    var pct   = parseInt(document.getElementById('bgSlider').value);
+    var bgVal = Math.round(255 * (1 - pct / 100));
+    var bgHex = bgVal.toString(16).padStart(2, '0');
+    var bgColor = '#' + bgHex + bgHex + bgHex;
+
+    var textColor = textMode === 'dark' ? '#1A1220' : '#FFFFFF';
+    var textR = textMode === 'dark' ? 26  : 255;
+    var textG = textMode === 'dark' ? 18  : 255;
+    var textB = textMode === 'dark' ? 32  : 255;
+
+    document.getElementById('previewBox').style.background = bgColor;
+    document.getElementById('previewSlogan').style.color = textColor;
+    document.getElementById('previewBody').style.color = textColor;
+    document.getElementById('sliderPct').textContent = pct + '%';
+
+    // Calculate contrast ratio
+    var bgL   = getLuminance(bgVal, bgVal, bgVal);
+    var textL = getLuminance(textR, textG, textB);
+    var ratio = getContrastRatio(bgL, textL);
+
+    var ratioDisplay = ratio >= 10 ? ratio.toFixed(0) + ':1' : ratio.toFixed(1) + ':1';
+    document.getElementById('scoreRatio').textContent = ratioDisplay;
+
+    var badge = document.getElementById('scoreBadge');
+    var label = document.getElementById('scoreLabel');
+    var feedback = document.getElementById('contrastFeedback');
+
+    if (ratio >= 7) {
+      label.textContent = 'AAA ✓';
+      label.style.color = '#1B5E20';
+      badge.style.borderColor = '#B8DFB9';
+      feedback.style.background = '#EDF7EE';
+      feedback.style.color = '#1B5E20';
+      feedback.style.borderColor = '#B8DFB9';
+      feedback.textContent = '✓ Excellent contrast (AAA) — easy to read on this background. / Excelente contraste — fácil de leer.';
+    } else if (ratio >= 4.5) {
+      label.textContent = 'AA ✓';
+      label.style.color = '#E65100';
+      badge.style.borderColor = '#FFCC80';
+      feedback.style.background = '#FFF8E1';
+      feedback.style.color = '#E65100';
+      feedback.style.borderColor = '#FFCC80';
+      feedback.textContent = '~ Acceptable contrast (AA) — readable, but not ideal for large text areas. / Contraste aceptable, pero no ideal para bloques grandes de texto.';
+    } else {
+      label.textContent = 'FAIL ✗';
+      label.style.color = '#C62828';
+      badge.style.borderColor = '#F5C6C6';
+      feedback.style.background = '#FEF0F0';
+      feedback.style.color = '#C62828';
+      feedback.style.borderColor = '#F5C6C6';
+      feedback.textContent = '✗ Contrast too low — this text would be hard or impossible to read for many viewers. / Contraste insuficiente — este texto sería difícil o imposible de leer para muchos lectores.';
+    }
+  }
+
+  function setTextColor(mode) {
+    textMode = mode;
+    var btnDark  = document.getElementById('btnDark');
+    var btnLight = document.getElementById('btnLight');
+    if (mode === 'dark') {
+      btnDark.style.background  = 'var(--purple)';
+      btnDark.style.color       = 'white';
+      btnDark.style.borderColor = 'var(--purple)';
+      btnLight.style.background = 'white';
+      btnLight.style.color      = 'var(--ink)';
+      btnLight.style.borderColor= 'var(--border)';
+    } else {
+      btnLight.style.background  = 'var(--purple)';
+      btnLight.style.color       = 'white';
+      btnLight.style.borderColor = 'var(--purple)';
+      btnDark.style.background   = 'white';
+      btnDark.style.color        = 'var(--ink)';
+      btnDark.style.borderColor  = 'var(--border)';
+    }
+    updateDemo();
+  }
+
+  document.getElementById('bgSlider').addEventListener('input', updateDemo);
+  updateDemo();
 </script>
 
 </body>
